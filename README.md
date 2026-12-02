@@ -38,7 +38,7 @@ news scrape → preprocessing → features → sentiment + topics → weekly PRI
 - **VADER** (NLTK lexicon, baseline) - applied to headline and body separately
 - **distilBERT-SST2** - applied to headlines (truncated 512 tokens)
 - Manual labelling of 200 random articles for evaluation
-- Compare on accuracy, precision, recall, F1, AUC; pick the winner
+- Compare on accuracy, precision, recall, F1 and AUC, and keep the better model
 - Output: `data/features/sentiment_scores.csv`
 
 ### 5. Topics (`src/topics.py`, notebook 06)
@@ -58,7 +58,7 @@ Weekly aggregate, weighted composite:
 | 1 − political-topic prevalence | 20% |
 | 1 − crime prevalence | 10% |
 
-Min-max normalised to 0-100. Validated against:
+Min-max normalised to 0-100. Checked against:
 - Known Gambian events (2016 election, Jammeh exile, COVID-19, 2021 election)
 - Pearson correlation with World Bank GDP growth
 - Pearson correlation with remittance inflows
@@ -66,7 +66,7 @@ Min-max normalised to 0-100. Validated against:
 Output: `outputs/political_risk_index.csv` + annotated chart.
 
 ### 7. SHAP interpretation (notebook 09)
-Top 20 features driving sentiment classification, force plots for 3 example articles, plain-English narrative of what the model has learned about Gambian political vocabulary.
+Top 20 features driving sentiment classification, force plots for 3 example articles, and a plain-English description of which words drive the predictions.
 
 ### 8. API (`api/main.py`, FastAPI)
 - `POST /analyze` - sentiment + topic + risk-contribution for any text
@@ -86,7 +86,7 @@ Top 20 features driving sentiment classification, force plots for 3 example arti
 | **TF-IDF, not bag-of-words** | TF-IDF down-weights common newsroom filler ("said", "according") so rare topical terms carry the signal. |
 | **all-MiniLM-L6-v2, not mpnet-base** | 95% of mpnet's quality at a third of the inference cost. Important on a laptop. |
 | **distilBERT, not full BERT** | 60% of the parameters, 95% of accuracy, runs on CPU. |
-| **LDA + K-Means, not just one** | LDA gives interpretable topic-word distributions; K-Means on embeddings gives semantically tighter clusters. Cross-validating both catches errors either alone would miss. |
+| **LDA and K-Means together** | LDA gives interpretable topic-word distributions; K-Means on embeddings gives semantically tighter clusters. Cross-validating both catches errors either alone would miss. |
 | **K-Means, not DBSCAN** | News articles cluster into broad buckets with no clean density gap. DBSCAN's eps tuning is brittle for high-dim embeddings. |
 | **FastAPI, not Flask** | Native async + type validation via Pydantic. Same stack used in my other Python services. |
 | **Next.js + Recharts dashboard, not Streamlit** | A web dashboard that can be deployed on Vercel's free tier. |
