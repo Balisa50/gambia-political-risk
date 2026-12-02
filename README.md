@@ -2,12 +2,11 @@
 
 End-to-end NLP pipeline that scrapes Gambian news, runs sentiment + topic analysis, and produces a weekly Political Risk Index (PRI) for The Gambia.
 
-**Live demo**: Dashboard on Vercel · API on Render
 **Data sources**: The Point Newspaper, Foroyaa, Gainako, Standard Newspaper
 
 ## Why this exists
 
-The Gambia has no public-facing political risk index. International indices (Moody's, Economist Intelligence Unit, Fitch) cover the country annually with proprietary methodology and a paywall. Citizens, diaspora investors, and small businesses making decisions about risk in The Gambia have nothing they can read in real time. This project builds a transparent, weekly, public PRI grounded in actual Gambian news coverage. Anyone can audit the methodology.
+International political risk indices cover The Gambia annually, with proprietary methods and usually behind a paywall. This project explores whether a transparent, weekly index can be built from Gambian news coverage, with a methodology that anyone can inspect. It is an experiment in measurement, not a validated risk rating.
 
 ## Pipeline
 
@@ -90,7 +89,7 @@ Top 20 features driving sentiment classification, force plots for 3 example arti
 | **LDA + K-Means, not just one** | LDA gives interpretable topic-word distributions; K-Means on embeddings gives semantically tighter clusters. Cross-validating both catches errors either alone would miss. |
 | **K-Means, not DBSCAN** | News articles cluster into broad buckets with no clean density gap. DBSCAN's eps tuning is brittle for high-dim embeddings. |
 | **FastAPI, not Flask** | Native async + type validation via Pydantic. Same stack used in my other Python services. |
-| **Next.js + Recharts dashboard, not Streamlit** | Production-grade UI, deployable on Vercel free tier, matches the rest of my portfolio's design language. |
+| **Next.js + Recharts dashboard, not Streamlit** | A web dashboard that can be deployed on Vercel's free tier. |
 | **Render for backend, Vercel for frontend** | Free tier on both, separation of concerns. |
 
 ## Running locally
